@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NovelVoice</title>
+<style>
+:root{--bg:#F8F5EF;--bg2:#F0EBE1;--tx:#292824;--tx2:#858078;--ac:#71866A;--hl:#F5E7B5;--bd:#E6E0D6;--fs:20px;--lh:2;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body[data-theme=sepia]{--bg:#F2E6CC;--bg2:#E8D9B8;--tx:#3B2F1E;--tx2:#8A7A60;--ac:#7A8461;--hl:#E9CF8A;--bd:#DCCBA5}
+body[data-theme=dark]{--bg:#1E1D1A;--bg2:#282723;--tx:#DCD8CE;--tx2:#8F8A7F;--ac:#8FA588;--hl:#4A4425;--bd:#35332E}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--tx);font:15px/1.5 system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;min-height:100vh}
+button,input,select{font:inherit;color:inherit}
+button{background:var(--bg2);border:1px solid var(--bd);border-radius:6px;padding:7px 14px;cursor:pointer}
+button:hover{border-color:var(--ac)}button.pri{background:var(--ac);border-color:var(--ac);color:#fff}
+button.lnk{background:none;border:0;padding:4px 6px;color:var(--tx2)}button.lnk:hover{color:var(--tx)}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:28px 20px 60px}
+.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:28px}
+.logo{font-family:"Noto Serif SC","Songti SC","Source Han Serif SC",serif;font-size:26px;font-weight:700;letter-spacing:.04em;margin-right:auto}
+.logo i{color:var(--ac);font-style:normal}
+input[type=search],input[type=text]{background:var(--bg2);border:1px solid var(--bd);border-radius:6px;padding:8px 12px;width:100%}
+.top input[type=search]{width:220px}
+h2{font-family:"Noto Serif SC","Songti SC",serif;font-size:18px;margin:30px 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.card{background:var(--bg2);border:1px solid var(--bd);border-radius:6px;padding:18px;display:flex;flex-direction:column;gap:6px}
+.card h3{margin:0;font-family:"Noto Serif SC","Songti SC",serif;font-size:18px;line-height:1.4}
+.meta{color:var(--tx2);font-size:13px}
+.bar{height:4px;background:var(--bd);border-radius:2px;overflow:hidden;margin:6px 0}.bar b{display:block;height:100%;background:var(--ac)}
+.acts{display:flex;gap:8px;margin-top:6px;align-items:center}.acts .pri{flex:1}
+.empty{text-align:center;padding:80px 20px;color:var(--tx2);border:1px dashed var(--bd);border-radius:6px}
+.empty h3{color:var(--tx);font-family:"Noto Serif SC","Songti SC",serif;font-size:20px}
+.rtop{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--bd);padding:calc(8px + env(safe-area-inset-top,0px)) 14px 8px;display:flex;align-items:center;gap:8px}
+.rtop .t{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center;font-family:"Noto Serif SC","Songti SC",serif}
+.rprog{position:absolute;left:0;bottom:-1px;height:2px;background:var(--ac)}
+.page{max-width:720px;margin:0 auto;padding:36px 22px 190px;font-family:"Noto Serif SC","Source Han Serif SC","Songti SC","STSong","SimSun",serif;font-size:var(--fs);line-height:var(--lh)}
+.page h1{font-size:1.3em;line-height:1.5;margin:0 0 1.2em;font-weight:700}
+.page p{margin:0 0 .6em;text-indent:2em;padding:0 6px;border-radius:4px;cursor:pointer}
+.page p.sel{background:var(--hl)}.page p.bm::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--ac);margin:0 4px 3px -10px}
+.nav{display:flex;justify-content:space-between;margin-top:40px;font-family:system-ui,sans-serif;font-size:15px}
+.rfoot{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--bd);padding:8px 14px calc(8px + env(safe-area-inset-bottom,0px));text-align:center;font-size:13px;color:var(--tx2)}
+.pl{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:center;color:var(--tx)}.pl button{padding:6px 10px}.pl button.on{background:var(--ac);color:#fff;border-color:var(--ac)}.pl select{background:var(--bg2);border:1px solid var(--bd);border-radius:6px;padding:6px}.pinfo{width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px;color:var(--tx2)}#pseek{width:100%;accent-color:var(--ac);margin:0}.pnote{width:100%;font-size:12px;color:var(--tx2)}.page p.act{background:var(--hl);outline:1px solid var(--ac)}
+.panel{position:fixed;top:0;right:0;bottom:0;width:min(340px,92vw);background:var(--bg);border-left:1px solid var(--bd);z-index:9;padding:calc(16px + env(safe-area-inset-top,0px)) 18px 18px;overflow:auto}
+.panel h4{margin:18px 0 8px;font-size:14px;color:var(--tx2);font-weight:600}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.li{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--bd);border-radius:0;padding:10px 4px}
+.li.cur{color:var(--ac);font-weight:600}
+dialog{background:var(--bg);color:var(--tx);border:1px solid var(--bd);border-radius:8px;padding:22px;width:min(420px,92vw)}
+dialog::backdrop{background:rgba(0,0,0,.35)}dialog label{display:block;margin:12px 0 4px;font-size:13px;color:var(--tx2)}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--tx);color:var(--bg);padding:10px 16px;border-radius:6px;z-index:20;max-width:90vw}
+.ovl{position:fixed;inset:0;background:rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center;z-index:30;color:#fff}
+.err{background:var(--hl);border:1px solid var(--bd);padding:10px 14px;border-radius:6px;margin-bottom:16px}
+@media(max-width:560px){.top input[type=search]{width:100%;order:3}.page{padding-top:24px}}
+@media(prefers-reduced-motion:no-preference){.bar b{transition:width .3s}}
+</style></head>
+<body data-theme="light"><div id="app"></div><div id="ui"></div>
+<script>
+"use strict";
+/* ---------- storage (IndexedDB) ---------- */
+const DB={db:null,
+ open(){return new Promise((ok,no)=>{if(!window.indexedDB)return no(new Error("IndexedDB is not available in this browser."));
+  const r=indexedDB.open("novelvoice",1);
+  r.onupgradeneeded=()=>{const d=r.result;d.createObjectStore("books",{keyPath:"id"});d.createObjectStore("texts");d.createObjectStore("prefs")};
+  r.onsuccess=()=>{this.db=r.result;ok()};r.onerror=()=>no(r.error);r.onblocked=()=>no(new Error("Storage is blocked."))})},
+ run(stores,mode,fn){return new Promise((ok,no)=>{let out;try{const t=this.db.transaction(stores,mode);out=fn(t);
+  t.oncomplete=()=>ok(out&&"result"in out?out.result:undefined);t.onerror=t.onabort=()=>no(t.error||new Error("Storage error"))}catch(e){no(e)}})},
+ all(s){return this.run(s,"readonly",t=>t.objectStore(s).getAll())},
+ get(s,k){return this.run(s,"readonly",t=>t.objectStore(s).get(k))},
+ put(s,v,k){return this.run(s,"readwrite",t=>t.objectStore(s).put(v,k))},
+ del(id){return this.run(["books","texts"],"readwrite",t=>{t.objectStore("books").delete(id);t.objectStore("texts").delete(id)})},
+ putBook(b,paras){return this.run(["books","texts"],"readwrite",t=>{t.objectStore("books").put(b);if(paras)t.objectStore("texts").put(paras,b.id)})}};
+
+/* ---------- text processing ---------- */
+const TP={
+ decode(buf){let t;const u8=new Uint8Array(buf);
+  try{t=new TextDecoder("utf-8",{fatal:true}).decode(u8)}catch{
+   try{t=new TextDecoder("gb18030").decode(u8)}catch{throw new Error("Unsupported encoding. Please save the file as UTF-8 and try again.")}}
+  t=t.replace(/^\uFEFF/,"");
+  if((t.match(/\uFFFD/g)||[]).length>t.length*0.01)throw new Error("The text could not be decoded cleanly. Please re-save it as UTF-8.");
+  return t},
+ CH:/^\s*(第\s*[0-9０-９零〇一二三四五六七八九十百千万两]+\s*[章节回卷部集篇].{0,40}|chapter\s+\d+\b.{0,40})\s*$/i,
+ async parse(text){
+  const lines=text.replace(/\r\n?/g,"\n").split("\n"),paras=[],ch=[];
+  for(let i=0;i<lines.length;i++){
+   const s=lines[i].replace(/^[\s\u3000]+|\s+$/g,"");
+   if(s){if(s.length<=50&&this.CH.test(s))ch.push({title:s,start:paras.length});paras.push(s)}
+   if(i%20000===19999)await new Promise(r=>setTimeout(r));}
+  if(!paras.length)throw new Error("This file is empty.");
+  let chapters=ch;
+  if(ch.length>=2){if(ch[0].start>0)chapters=[{title:"Opening",start:0},...ch]}
+  else{chapters=[];const n=Math.ceil(paras.length/500);for(let k=0;k<n;k++)chapters.push({title:n>1?`Part ${k+1} (no chapters detected)`:"Full text",start:k*500})}
+  return{paras,chapters}},
+ meta(file){let n=file.replace(/\.txt$/i,"").trim(),title=n,author="",m;
+  if(m=n.match(/《(.+?)》\s*(?:作者[:：]?|by\s+)?(.*)/i)){title=m[1];author=m[2].trim()}
+  else if(m=n.match(/^(.+?)\s*(?:作者[:：]|\bby\b|[-_—])\s*(.+)$/i)){title=m[1].trim();author=m[2].trim()}
+  return{title:title||n,author}}};
+
+/* ---------- state ---------- */
+const $=s=>document.querySelector(s),app=$("#app"),ui=$("#ui");
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let S={books:[],q:"",err:"",ready:false},P={fs:20,lh:2,theme:"light",voice:"female",rate:1,lang:"auto"},R=null,saveT=null;
+function toast(m){const e=document.createElement("div");e.className="toast";e.setAttribute("role","status");e.textContent=m;ui.appendChild(e);setTimeout(()=>e.remove(),7000)}
+function ago(t){if(!t)return"Not opened yet";const m=(Date.now()-t)/6e4;if(m<1)return"Opened just now";if(m<60)return`Opened ${Math.floor(m)} min ago`;if(m<1440)return`Opened ${Math.floor(m/60)} h ago`;return`Opened ${Math.floor(m/1440)} d ago`}
+function applyPrefs(){document.body.dataset.theme=P.theme;const r=document.documentElement.style;r.setProperty("--fs",P.fs+"px");r.setProperty("--lh",P.lh)}
+async function savePrefs(){applyPrefs();try{await DB.put("prefs",P,"reader")}catch{toast("Couldn’t save preferences.")}}
+
+/* ---------- library ---------- */
+const pct=b=>Math.round((b.progress||0)*100);
+function card(b){return`<div class="card"><h3>${esc(b.title)}</h3><div class="meta">${esc(b.author||"Author unknown")}</div>
+ <div class="bar" role="progressbar" aria-valuenow="${pct(b)}" aria-valuemin="0" aria-valuemax="100"><b style="width:${pct(b)}%"></b></div>
+ <div class="meta">${pct(b)}% read · ${ago(b.lastOpened)}</div>
+ <div class="acts"><button class="pri" data-act="open" data-id="${b.id}">${b.lastOpened?"Continue reading":"Start reading"}</button>
+ <button class="lnk" data-act="edit" data-id="${b.id}">Edit</button><button class="lnk" data-act="del" data-id="${b.id}">Delete</button></div></div>`}
+function lib(){Pl.stop();R=null;document.body.style.overflow="";
+ const q=S.q.trim().toLowerCase(),all=S.books.filter(b=>!q||(b.title+" "+b.author).toLowerCase().includes(q)).sort((a,b)=>a.title.localeCompare(b.title,"zh"));
+ const rec=S.books.filter(b=>b.lastOpened&&(!q||all.includes(b))).sort((a,b)=>b.lastOpened-a.lastOpened).slice(0,3);
+ app.innerHTML=`<div class="wrap"><div class="top"><div class="logo">Novel<i>Voice</i></div>
+ <input type="search" id="q" placeholder="Search title or author" aria-label="Search books" value="${esc(S.q)}">
+ <button class="pri" data-act="import"${S.ready?"":" disabled"}>Import TXT</button>
+ <input type="file" id="file" accept=".txt,text/plain" hidden></div>
+ ${S.err?`<div class="err" role="alert">${esc(S.err)}</div>`:""}
+ <p class="meta">${S.persisted?"Your books are saved on this device and browser only, and the browser has agreed not to clear them automatically.":"Your books are saved on this device and browser only. This browser may clear them (for example in private mode or when cleaning up storage)."} They don’t sync to other devices.</p>
+ ${!S.books.length?`<div class="empty"><h3>Your library is empty</h3><p>Import a .txt novel to start reading. Books stay in this browser and are never uploaded.</p><button class="pri" data-act="import"${S.ready?"":" disabled"}>Import TXT</button></div>`:
+ `${rec.length?`<h2>Recently read</h2><div class="grid">${rec.map(card).join("")}</div>`:""}
+ <h2>All books (${all.length})</h2>${all.length?`<div class="grid">${all.map(card).join("")}</div>`:`<p class="meta">No books match “${esc(S.q)}”.</p>`}`}</div>`;
+ const q2=$("#q");q2.oninput=e=>{S.q=e.target.value;const p=e.target.selectionStart;lib();const n=$("#q");n.focus();n.setSelectionRange(p,p)};
+ $("#file").onchange=e=>{const f=e.target.files[0];e.target.value="";if(f)importFile(f)}}
+
+async function importFile(f){
+ const ovl=document.createElement("div");ovl.className="ovl";ovl.textContent="Reading and processing file…";ovl.setAttribute("role","status");ui.appendChild(ovl);
+ try{
+  if(!/\.txt$/i.test(f.name)&&f.type!=="text/plain")throw new Error("Only .txt files can be imported.");
+  if(!f.size)throw new Error("This file is empty.");
+  if(f.size>40*1024*1024)throw new Error("This file is larger than 40 MB. Please split it into smaller volumes.");
+  const text=TP.decode(await f.arrayBuffer());
+  const{paras,chapters}=await TP.parse(text),m=TP.meta(f.name);
+  const b={id:crypto.randomUUID?crypto.randomUUID():String(Date.now()+Math.random()),title:m.title,author:m.author,filename:f.name,chapters,count:paras.length,chapterIdx:0,pos:0,progress:0,bookmarks:[],lastOpened:0,added:Date.now()};
+  await DB.putBook(b,paras);S.books.push(b);S.err="";toast(`Imported “${b.title}” · ${chapters.length} sections`);
+ }catch(e){S.err=e&&e.name==="QuotaExceededError"?"Not enough browser storage for this book. Delete some books and try again.":(e.message||"Import failed.")}
+ ovl.remove();lib()}
+
+/* ---------- reader ---------- */
+async function openBook(id){
+ const b=S.books.find(x=>x.id===id);if(!b)return;
+ try{const paras=await DB.get("texts",id);if(!paras)throw 0;R={b,paras,sel:b.pos,panel:null};}catch{S.err="Couldn’t load this book from storage.";return lib()}
+ b.lastOpened=Date.now();R.ci=Math.min(b.chapterIdx||0,b.chapters.length-1);persist();draw(true)}
+const range=i=>{const c=R.b.chapters;return[c[i].start,i+1<c.length?c[i+1].start:R.paras.length]};
+function persist(){clearTimeout(saveT);saveT=setTimeout(async()=>{try{await DB.putBook(R.b)}catch{toast("Couldn’t save reading progress.")}},400)}
+function draw(restore){
+ const{b,paras}=R,[s,e]=range(R.ci),bm=new Set(b.bookmarks);let h="";
+ for(let i=s;i<e;i++)h+=`<p data-i="${i}" class="${i===R.sel?"sel ":""}${Pl.state!=="idle"&&i===Pl.idx?"act ":""}${bm.has(i)?"bm":""}">${esc(paras[i])}</p>`;
+ const last=R.ci===b.chapters.length-1;
+ app.innerHTML=`<div class="rtop"><button class="lnk" data-act="back">← Library</button><div class="t">${esc(b.title)}</div>
+ <button class="lnk" data-act="bmk" aria-label="Toggle bookmark on selected paragraph">${bm.has(R.sel)?"★":"☆"} Bookmark</button>
+ <button class="lnk" data-act="toc">Contents</button><button class="lnk" data-act="set" aria-label="Reading settings">Aa</button><div class="rprog" id="rp"></div></div>
+ <article class="page"><h1>${esc(b.chapters[R.ci].title)}</h1>${h}
+ <div class="nav"><button data-act="prev"${R.ci?"":" disabled"}>Previous</button><button data-act="next"${last?" disabled":""}>Next</button></div></article>
+ <div class="rfoot" id="rf"></div>`;
+ if(restore&&R.sel>=s&&R.sel<e&&R.sel>s){const el=$(`[data-i="${R.sel}"]`);el&&el.scrollIntoView({block:"start"});window.scrollBy(0,-70)}else window.scrollTo(0,0);
+ prog()}
+function prog(){const b=R.b;b.progress=Math.min(1,(b.pos+1)/R.paras.length);b.chapterIdx=R.ci;
+ const rp=$("#rp");if(rp)rp.style.width=pct(b)+"%";playerUI()}
+let st=0;addEventListener("scroll",()=>{if(!R||st)return;st=setTimeout(()=>{st=0;if(!R)return;
+ for(const p of document.querySelectorAll(".page p")){if(p.getBoundingClientRect().top>=60){R.b.pos=+p.dataset.i;break}}prog();persist()},250)},{passive:true});
+function go(i){Pl.stop();R.ci=i;R.b.pos=range(i)[0];R.sel=R.b.pos;persist();draw(false)}
+function panel(kind){
+ const b=R.b;let h="";
+ if(kind==="toc")h=`<h4>Contents</h4>`+b.chapters.map((c,i)=>`<button class="li ${i===R.ci?"cur":""}" data-act="goto" data-i="${i}">${esc(c.title)}</button>`).join("");
+ if(kind==="bm")h=`<h4>Bookmarks</h4>`+(b.bookmarks.length?[...b.bookmarks].sort((x,y)=>x-y).map(i=>`<button class="li" data-act="gobm" data-i="${i}">${esc(R.paras[i].slice(0,40))}…</button>`).join(""):`<p class="meta">No bookmarks yet. Click a paragraph to select it, then press Bookmark.</p>`);
+ if(kind==="set")h=`<h4>Theme</h4><div class="row">${[["light","Warm Light"],["sepia","Sepia"],["dark","Dark"]].map(([k,n])=>`<button class="${P.theme===k?"on":""}" data-act="theme" data-v="${k}">${n}</button>`).join("")}</div>
+ <h4>Font size (${P.fs}px)</h4><div class="row"><button data-act="fs" data-v="-1">A−</button><button data-act="fs" data-v="1">A+</button></div>
+ <h4>Line spacing (${P.lh})</h4><div class="row"><button data-act="lh" data-v="-.1">Tighter</button><button data-act="lh" data-v="1">Looser</button></div>
+ <h4>Voice check</h4><div class="row"><button data-act="vchk">Check voices and play a Chinese test</button></div><div id="vc" class="meta" style="margin-top:8px"></div>
+ <h4>Emotion analysis (preview)</h4><p class="meta">Analyzes the text only. It does not change how the voice sounds.</p><div class="row"><button data-act="emo">Analyze selected paragraph</button><button data-act="emoch">Analyze chapter</button></div><div id="emo" class="meta" style="margin-top:8px"></div>
+ <h4>Bookmarks</h4><div class="row"><button data-act="bmlist">View ${b.bookmarks.length} bookmark${b.bookmarks.length===1?"":"s"}</button></div>`;
+ R.panel=kind;let el=$("#pn");if(!el){el=document.createElement("div");el.id="pn";el.className="panel";ui.appendChild(el)}
+ el.innerHTML=`<div class="row" style="justify-content:flex-end"><button class="lnk" data-act="close">Close</button></div>${h}`}
+function closeP(){const e=$("#pn");if(e)e.remove();if(R)R.panel=null}
+
+/* ---------- dialogs ---------- */
+function dlg(html){const d=document.createElement("dialog");d.innerHTML=html;ui.appendChild(d);d.addEventListener("close",()=>d.remove());d.showModal();return d}
+function editBook(id){const b=S.books.find(x=>x.id===id);
+ const d=dlg(`<form method="dialog"><h3 style="margin-top:0">Edit book details</h3><label for="et">Title</label><input type="text" id="et" value="${esc(b.title)}"><label for="ea">Author</label><input type="text" id="ea" value="${esc(b.author)}">
+ <p class="meta">File: ${esc(b.filename)}</p><div class="row" style="justify-content:flex-end"><button value="x">Cancel</button><button class="pri" value="ok">Save</button></div></form>`);
+ d.addEventListener("close",async()=>{if(d.returnValue!=="ok")return;b.title=d.querySelector("#et").value.trim()||b.title;b.author=d.querySelector("#ea").value.trim();
+  try{await DB.putBook(b)}catch{toast("Couldn’t save changes.")}lib()})}
+function delBook(id){const b=S.books.find(x=>x.id===id);
+ const d=dlg(`<form method="dialog"><h3 style="margin-top:0">Delete “${esc(b.title)}”?</h3><p>The book, its bookmarks and reading progress will be removed from this browser. This can’t be undone.</p>
+ <div class="row" style="justify-content:flex-end"><button value="x">Keep book</button><button class="pri" value="ok">Delete</button></div></form>`);
+ d.addEventListener("close",async()=>{if(d.returnValue!=="ok")return;try{await DB.del(id);S.books=S.books.filter(x=>x.id!==id);toast("Book deleted.")}catch{toast("Couldn’t delete the book.")}lib()})}
+
+/* ---------- events ---------- */
+document.addEventListener("click",async e=>{
+ const p=e.target.closest(".page p");
+ if(p&&R){R.sel=+p.dataset.i;R.b.pos=R.sel;document.querySelectorAll(".page p.sel").forEach(x=>x.classList.remove("sel"));p.classList.add("sel");
+  const bt=$('[data-act="bmk"]');if(bt)bt.textContent=(R.b.bookmarks.includes(R.sel)?"★":"☆")+" Bookmark";prog();persist();if(Pl.state!=="idle")Pl.play(R.sel);return}
+ const t=e.target.closest("[data-act]");if(!t)return;const a=t.dataset.act,id=t.dataset.id,v=t.dataset.v,i=+t.dataset.i;
+ if(a==="import")$("#file").click();
+ else if(a==="open")openBook(id);else if(a==="edit")editBook(id);else if(a==="del")delBook(id);
+ else if(a==="back"){closeP();clearTimeout(saveT);try{await DB.putBook(R.b)}catch{toast("Couldn’t save reading progress.")}lib()}
+ else if(a==="prev")go(R.ci-1);else if(a==="next")go(R.ci+1);
+ else if(a==="toc"||a==="set")panel(a);else if(a==="bmlist")panel("bm");else if(a==="close")closeP();
+ else if(a==="goto"){closeP();go(i)}
+ else if(a==="gobm"){closeP();R.ci=R.b.chapters.reduce((r,c,k)=>c.start<=i?k:r,0);R.sel=R.b.pos=i;persist();draw(true)}
+ else if(a==="bmk"){const bs=R.b.bookmarks,k=bs.indexOf(R.sel);k<0?bs.push(R.sel):bs.splice(k,1);persist();toast(k<0?"Bookmark added.":"Bookmark removed.");draw(false);const el=$(`[data-i="${R.sel}"]`);el&&el.scrollIntoView({block:"center"})}
+ else if(a==="pplay"){Pl.state==="playing"?Pl.pause():Pl.play(Pl.state==="paused"?Pl.idx:R.sel)}else if(a==="pstop")Pl.stop();else if(a==="pprev")Pl.jump(-1);else if(a==="pnext")Pl.jump(1);else if(a==="pvoice"){P.voice=v;await savePrefs();Pl.restart()}
+ else if(a==="vchk"){const o=$("#vc");if(!("speechSynthesis"in window)){o.textContent="This browser has no speech support at all."}else{const vs=speechSynthesis.getVoices(),zh=vs.filter(x=>/^(zh|cmn|yue)/i.test((x.lang||"").replace("_","-"))),en=vs.filter(x=>/^en/i.test(x.lang||""));o.innerHTML=`Chinese voices: ${zh.length}${zh.length?" ("+esc(zh.slice(0,4).map(x=>x.name).join(", "))+")":""} · English voices: ${en.length} · Total: ${vs.length}. Playing a Chinese test now. If you hear nothing, check the media volume and silent mode.`;const u=new SpeechSynthesisUtterance("你好，这是中文语音测试。");u.lang="zh-CN";if(zh[0])u.voice=zh[0];speechSynthesis.cancel();speechSynthesis.speak(u)}}
+ else if(a==="emo"||a==="emoch")Emo.show(a==="emoch");
+ else if(a==="theme"){P.theme=v;await savePrefs();panel("set")}
+ else if(a==="fs"){P.fs=Math.max(14,Math.min(34,P.fs+ +v*2));await savePrefs();panel("set")}
+ else if(a==="lh"){P.lh=Math.max(1.4,Math.min(2.8,Math.round((P.lh+(+v>0?.2:-.1))*10)/10));await savePrefs();panel("set")}});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeP()});
+addEventListener("pagehide",()=>{if(R)DB.putBook(R.b).catch(()=>{})});
+
+/* ---------- emotion analysis (rule-based, contextual; analysis only) ---------- */
+/* analyze() returns structured data per paragraph. map() would turn it into provider voice controls, but only for providers whose caps.emotion is true. None is integrated yet, so playback ignores emotion. */
+const Emo={label:{neutral:"平静 Neutral",happy:"开心 Happy",sad:"悲伤 Sad",angry:"愤怒 Angry",surprise:"惊讶 Surprise",question:"疑问 Question"},
+ LEX:{happy:/笑|开心|高兴|欢喜|哈哈|太好了|欣喜/,sad:/哭|泣|泪|悲|伤心|难过|哽咽|叹|唉|痛苦/,angry:/怒|吼|骂|混蛋|该死|滚|可恶|气愤|咬牙/,surprise:/惊|竟然|居然|没想到|怎么会|不可能|天哪|愣住/},
+ Q:/[？?]|(吗|呢|吧)[”」』"]?$|什么|为什么|怎么|谁|哪里|难道|是不是/,
+ map(res,caps){if(!caps||!caps.emotion)return{supported:false};const st={happy:"cheerful",sad:"sad",angry:"angry",surprise:"excited"}[res.dominant];return st?{supported:true,style:st,degree:+(0.5+res.intensity).toFixed(2)}:{supported:true}},
+ analyze(paras,i){const t=paras[i],segs=[],re=/[“「『"][^”」』"]+[”」』"]/g;let last=0,m;
+  while((m=re.exec(t))){if(m.index>last)segs.push({text:t.slice(last,m.index),kind:"narration"});segs.push({text:m[0],kind:"dialogue"});last=m.index+m[0].length}
+  if(last<t.length)segs.push({text:t.slice(last),kind:"narration"});
+  const tag=segs.filter(s=>s.kind==="narration").map(s=>s.text).join("")+(i>0&&!/[“「『"]/.test(paras[i-1])?paras[i-1].slice(-30):"");let dom=null;
+  for(const s of segs){s.emotion="neutral";s.intensity=0;s.confidence=1;s.cues=[];if(s.kind!=="dialogue")continue;
+   const sc={happy:0,sad:0,angry:0,surprise:0,question:0},d=s.text,ex=(d.match(/[！!]/g)||[]).length;
+   if(this.Q.test(d)){sc.question+=2;s.cues.push("question")}
+   if(/[？?][！!]|[！!][？?]/.test(d)){sc.surprise+=1.5;s.cues.push("?!")}
+   for(const k in this.LEX){const a=d.match(this.LEX[k]),b=tag.match(this.LEX[k]);if(a){sc[k]+=1.5;s.cues.push(a[0])}if(b){sc[k]+=1.5;s.cues.push("tag:"+b[0])}}
+   if(ex)for(const k of["happy","angry","surprise"])if(sc[k])sc[k]+=ex*.5;
+   const best=Object.keys(sc).reduce((x,y)=>sc[y]>sc[x]?y:x),tot=Object.values(sc).reduce((x,y)=>x+y,0);
+   if(sc[best]>=1.5){s.emotion=best;s.intensity=Math.min(.8,.3+.15*sc[best]);s.confidence=+(sc[best]/(tot+1)).toFixed(2)}
+   if(!dom||s.intensity>dom.intensity)dom=s}
+  return{index:i,segments:segs,dominant:dom?dom.emotion:"neutral",intensity:dom?dom.intensity:0}},
+ show(ch){const el=$("#emo");if(!el||!R)return;const pc=x=>Math.round(x*100);
+  if(!ch){const r=this.analyze(R.paras,R.sel);
+   el.innerHTML=`<p>“${esc(R.paras[R.sel].slice(0,40))}…”</p><p>Overall: <b>${this.label[r.dominant]}</b> · intensity ${pc(r.intensity)}%</p>`+r.segments.map(s=>`<p>${s.kind==="dialogue"?"Dialogue":"Narration"}: ${this.label[s.emotion]}${s.cues.length?" · cues: "+esc(s.cues.join(", ")):""}${s.kind==="dialogue"?` · confidence ${pc(s.confidence)}%`:""}</p>`).join("")}
+  else{const[s,e]=range(R.ci),n={};for(let i=s;i<e;i++){const r=this.analyze(R.paras,i);n[r.dominant]=(n[r.dominant]||0)+1}
+   el.innerHTML=`<p>${e-s} paragraphs in this chapter:</p>`+Object.keys(this.label).map(k=>`<p>${this.label[k]}: ${n[k]||0}</p>`).join("")+`<p>Rule-based estimate. Most paragraphs should stay neutral.</p>`}}};
+
+/* ---------- TTS provider abstraction ---------- */
+/* A provider exposes: ok(), pickVoice(gender), speak(text,{gender,rate},{onend,onerror}) -> {cancel()}. Add new providers (e.g. a backend-proxied cloud TTS) to Providers. */
+const Providers={browser:{label:"Browser speech (experimental)",caps:{emotion:false,wordTiming:false},
+ ok:()=>"speechSynthesis"in window&&"SpeechSynthesisUtterance"in window,
+ pickVoice(g,lang){const vs=speechSynthesis.getVoices().filter(v=>(lang==="en"?/^en/i:/^(zh|cmn|yue)/i).test((v.lang||"").replace("_","-"))).sort((a,b)=>(b.localService?1:0)-(a.localService?1:0));
+  const F=/xiaoxiao|xiaoyi|xiaohan|xiaomeng|huihui|yaoyao|tingting|ting-ting|meijia|mei-jia|sinji|sin-ji|zira|jenny|aria|samantha|karen|moira|tessa|susan|hazel|female|女/i,M=/yunxi|yunyang|yunjian|yunhao|yunze|kangkang|danny|li-mu|limu|yu-shu|yushu|david|mark|guy|daniel|alex|fred|george|ryan|male|男/i;
+  const isF=v=>F.test(v.name),isM=v=>!F.test(v.name)&&M.test(v.name);
+  const v=vs.find(g==="male"?isM:isF);return v?{voice:v,exact:true}:{voice:vs[0]||null,exact:false}},
+ speak(text,o,cb){let dead=false;const self=this;
+  const parts=(t=>{const out=[];let c="";for(const s of t.split(/(?<=[。！？!?…；;]|\.\s)/)){if((c+s).length>120&&c){out.push(c);c=s}else c+=s}if(c)out.push(c);return out})(text);
+  const next=k=>{if(dead)return;if(k>=parts.length)return cb.onend();const L=Providers.lang(parts[k],o.lang),{voice,exact}=self.pickVoice(o.gender,L),u=new SpeechSynthesisUtterance(parts[k]);
+   u.lang=voice?voice.lang:(L==="en"?"en-US":"zh-CN");if(voice)u.voice=voice;u.rate=o.rate;if(!exact)u.pitch=o.gender==="male"?0.7:1.15;
+   u.t0=Date.now();u.onstart=()=>{u.t0=Date.now()};u.onend=()=>{if(L==="zh"&&parts[k].length>=8&&Date.now()-u.t0<250&&!dead){dead=true;return cb.onerror({error:"zh-failed"})}next(k+1)};u.onerror=e=>{if(!dead&&e.error!=="canceled"&&e.error!=="interrupted")cb.onerror(e)};speechSynthesis.speak(u)};
+  next(0);return{cancel(){dead=true;speechSynthesis.cancel()}}}}};
+
+/* Language per chunk: Chinese or English, auto-detected unless the user forces one. */
+Providers.lang=(t,pref)=>{if(pref==="zh"||pref==="en")return pref;const c=(t.match(/[\u4e00-\u9fff]/g)||[]).length,l=(t.match(/[A-Za-z]/g)||[]).length;return c>=l?"zh":"en"};
+
+/* ---------- playback state + paragraph sync ---------- */
+const Pl={state:"idle",idx:0,job:null,provider:Providers.browser,
+ notice(){if(!this.provider.ok())return"Speech isn’t available in this browser. Reading still works.";
+  const zh=this.provider.pickVoice(P.voice,"zh"),en=this.provider.pickVoice(P.voice,"en");if(P.lang!=="en"&&!zh.voice)return"没有列出中文语音，将尝试用系统默认语音朗读中文。如果没声音或念错，请安装中文语音。English voice: "+(en.voice?"available":"not found");const r=P.lang==="en"?en:zh;
+  return r.exact?"Experimental browser voice. No emotional expression.":`No ${P.voice} Chinese voice on this device. Using a pitch-adjusted voice (experimental).`},
+ play(i){if(!R)return;if(!this.provider.ok())return toast("Speech isn’t available in this browser.");
+  if(this.job)this.job.cancel();this.state="playing";this.idx=i;this.sync();
+  this.job=this.provider.speak(R.paras[i],{gender:P.voice,rate:P.rate,lang:P.lang},{onend:()=>this.advance(),onerror:e=>{this.stop();toast(e&&(e.error==="zh-failed"||e.error==="no-zh")?"这个环境里没有可用的中文语音，无法朗读中文。请用 Edge 或 Chrome 浏览器打开本页，或安装 Windows 中文语音。":"Speech playback failed. Try Play again.")}})},
+ advance(){if(this.state!=="playing")return;if(this.idx+1>=R.paras.length){this.stop();return toast("You’ve reached the end of the book.")}this.play(this.idx+1)},
+ pause(){if(this.job)this.job.cancel();this.job=null;this.state="paused";playerUI()},
+ stop(){if(this.job)this.job.cancel();this.job=null;const was=this.state!=="idle";this.state="idle";if(was&&R){document.querySelectorAll(".page p.act").forEach(x=>x.classList.remove("act"));playerUI()}},
+ restart(){this.state==="playing"?this.play(this.idx):playerUI()},
+ jump(d){if(!R)return;const t=Math.max(0,Math.min(R.paras.length-1,(this.state==="idle"?R.sel:this.idx)+d));this.seek(t)},
+ seek(t){this.idx=t;this.state==="playing"?this.play(t):this.sync()},
+ sync(){const b=R.b;R.sel=b.pos=this.idx;const ci=b.chapters.reduce((r,c,k)=>c.start<=this.idx?k:r,0);
+  if(ci!==R.ci){R.ci=ci;draw(false)}
+  document.querySelectorAll(".page p.act,.page p.sel").forEach(x=>x.classList.remove("act","sel"));
+  const el=$(`[data-i="${this.idx}"]`);if(el){el.classList.add("sel");if(this.state!=="idle")el.classList.add("act");el.scrollIntoView({block:"center",behavior:"smooth"})}
+  prog();persist()}};
+function playerUI(){const el=$("#rf");if(!el||!R)return;
+ if(!el.firstChild)el.innerHTML=`<div class="pl"><div class="pinfo" id="pinfo"></div><input type="range" id="pseek" min="0" aria-label="Paragraph position">
+ <button data-act="pvoice" data-v="female">Female</button><button data-act="pvoice" data-v="male">Male</button>
+ <button data-act="pprev" aria-label="Previous paragraph">⏮</button><button class="pri" data-act="pplay" id="pplay"></button><button data-act="pnext" aria-label="Next paragraph">⏭</button><button data-act="pstop">Stop</button>
+ <select id="plang" aria-label="Language"><option value="auto">自动 Auto</option><option value="zh">中文</option><option value="en">English</option></select><select id="prate" aria-label="Playback speed">${[0.75,1,1.25,1.5,1.75,2].map(r=>`<option value="${r}">${r.toFixed(2).replace(/0$/,"")}x</option>`).join("")}</select><div class="pnote" id="pnote"></div></div>`;
+ const i=Pl.state==="idle"?R.sel:Pl.idx,b=R.b,off=!Pl.provider.ok();
+ $("#pinfo").textContent=`${b.title} · ${b.chapters[R.ci].title} · paragraph ${i+1}/${R.paras.length} · ${pct(b)}%`;
+ const pp=$("#pplay");pp.textContent=Pl.state==="playing"?"Pause":Pl.state==="paused"?"Resume":"Play";
+ el.querySelectorAll("button").forEach(x=>{x.disabled=off;if(x.dataset.act==="pvoice")x.classList.toggle("on",x.dataset.v===P.voice)});
+ const sk=$("#pseek");sk.max=R.paras.length-1;sk.value=i;sk.disabled=off;$("#prate").value=String(P.rate);$("#plang").value=P.lang;$("#plang").disabled=off;$("#prate").disabled=off;$("#pnote").textContent=Pl.notice()}
+document.addEventListener("change",e=>{if(!R)return;if(e.target.id==="prate"){P.rate=+e.target.value;savePrefs();Pl.restart()}if(e.target.id==="plang"){P.lang=e.target.value;savePrefs();Pl.restart()}if(e.target.id==="pseek")Pl.seek(+e.target.value)});
+if("speechSynthesis"in window)speechSynthesis.onvoiceschanged=()=>playerUI();
+addEventListener("pagehide",()=>Pl.stop());
+
+/* ---------- boot ---------- */
+(async()=>{
+ try{await DB.open();S.ready=true;try{S.persisted=navigator.storage&&navigator.storage.persist?await navigator.storage.persist():false}catch{S.persisted=false}S.books=await DB.all("books");const p=await DB.get("prefs","reader");if(p)P={...P,...p};applyPrefs()}
+ catch(e){S.err="Storage is unavailable ("+(e.message||"unknown error")+"). Books can’t be saved in this browser mode, so importing is disabled."}
+ lib()})();
+</script></body></html>
